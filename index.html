@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#04050a"/>
+<title>NEXUS MEMORY — Focus Through Pattern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Rajdhani:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="starfield"></div>
+
+<!-- CHAIN ORB (left sidebar) -->
+<div id="chainWrap">
+  <div class="chain-label">CHAIN</div>
+  <div class="chain-orb" id="chainOrb">
+    <div class="chain-num" id="chainNum">0</div>
+    <div class="chain-x">CHAIN</div>
+  </div>
+  <div class="chain-bar-wrap">
+    <div class="chain-fill" id="chainFill" style="height:0%"></div>
+  </div>
+</div>
+
+<!-- TIMER ARC (right sidebar) -->
+<div id="timerWrap">
+  <svg id="timerSvg" width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
+    <circle class="timer-bg" cx="30" cy="30" r="26"/>
+    <circle class="timer-arc" id="timerArc" cx="30" cy="30" r="26"
+      stroke-dasharray="163.4" stroke-dashoffset="0"/>
+  </svg>
+  <div class="timer-num" id="timerNum">—</div>
+</div>
+
+<header>
+  <div class="logo">NEXUS<span>·</span>MEMORY</div>
+  <div class="hud">
+    <div class="hud-item">
+      <div class="hud-val" id="hudScore">0</div>
+      <div class="hud-lbl">Score</div>
+    </div>
+    <div class="hud-sep"></div>
+    <div class="hud-item">
+      <div class="hud-val" id="hudMoves">0</div>
+      <div class="hud-lbl">Moves</div>
+    </div>
+    <div class="hud-sep"></div>
+    <div class="hud-item">
+      <div class="hud-val" id="hudMatches">0/0</div>
+      <div class="hud-lbl">Matched</div>
+    </div>
+    <div class="hud-sep"></div>
+    <div class="hud-item">
+      <div class="hud-val" id="hudBest">—</div>
+      <div class="hud-lbl">Best</div>
+    </div>
+  </div>
+</header>
+
+<div id="catRibbon"></div>
+
+<main>
+  <div id="diffBar">
+    <span class="diff-sep">DIFFICULTY</span>
+    <button class="diff-btn" data-d="easy">EASY · 4×3</button>
+    <button class="diff-btn active" data-d="medium">MEDIUM · 4×4</button>
+    <button class="diff-btn" data-d="hard">HARD · 5×4</button>
+    <button class="diff-btn" data-d="expert">EXPERT · 6×5</button>
+  </div>
+  <div id="gameGrid"></div>
+  <div class="match-progress">
+    <div class="match-fill" id="matchFill" style="width:0%"></div>
+  </div>
+</main>
+
+<!-- START OVERLAY -->
+<div class="overlay" id="startOverlay">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-title">NEXUS MEMORY</div>
+    <div class="modal-sub">Choose your category &amp; begin</div>
+    <div class="cat-grid" id="startCatGrid"></div>
+    <div class="start-diff-row">
+      <span class="diff-sep">Difficulty</span>
+      <button class="diff-btn" data-sd="easy">Easy</button>
+      <button class="diff-btn active" data-sd="medium">Medium</button>
+      <button class="diff-btn" data-sd="hard">Hard</button>
+      <button class="diff-btn" data-sd="expert">Expert</button>
+    </div>
+    <button class="btn btn-primary" id="beginBtn" style="width:100%">INITIALISE GAME</button>
+  </div>
+</div>
+
+<!-- WIN OVERLAY -->
+<div class="overlay hidden" id="winOverlay">
+  <div class="modal">
+    <div class="modal-title" id="winTitle">NEXUS CLEARED</div>
+    <div class="modal-sub" id="winSub">Memory sequence complete</div>
+    <div class="stats-grid">
+      <div class="stat-box"><div class="stat-val" id="wScore">0</div><div class="stat-lbl">Final Score</div></div>
+      <div class="stat-box"><div class="stat-val" id="wMoves">0</div><div class="stat-lbl">Total Moves</div></div>
+      <div class="stat-box"><div class="stat-val" id="wTime">0s</div><div class="stat-lbl">Time</div></div>
+      <div class="stat-box"><div class="stat-val" id="wChain">0</div><div class="stat-lbl">Best Chain</div></div>
+    </div>
+    <div class="reward-wrap">
+      <div class="reward-title">⬡ Reward Unlocked</div>
+      <div class="reward-card">
+        <div class="reward-icon" id="rewardIcon">🏆</div>
+        <div>
+          <div class="reward-name" id="rewardName">Champion</div>
+          <div class="reward-desc" id="rewardDesc">Legendary focus achieved</div>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="playAgainBtn">PLAY AGAIN</button>
+    <button class="btn btn-ghost" id="changeCatBtn">CHANGE CATEGORY</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
